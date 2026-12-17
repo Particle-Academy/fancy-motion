@@ -136,7 +136,7 @@ export function TimelineDock({
       <div style={header}>
         <button
           type="button"
-          style={{ ...btn, background: playing ? "var(--fmo-accent, #8b5cf6)" : "var(--fmo-control, #334155)", minWidth: 64 }}
+          style={{ ...btn, background: playing ? "var(--fmo-accent, var(--fancy-p-accent-500,#8b5cf6))" : "var(--fmo-control, #334155)", minWidth: 64 }}
           onClick={togglePlay}
           disabled={!onScrub}
           title={playing ? "Pause preview" : "Play preview"}
@@ -243,7 +243,7 @@ export function TimelineDock({
             style={{
               ...diamond,
               left: `${k.at * 100}%`,
-              background: k.mode === "snap" ? "var(--fmo-scene, #f59e0b)" : "var(--fmo-accent, #8b5cf6)",
+              background: k.mode === "snap" ? "var(--fmo-scene, var(--fancy-p-warning-500,#f59e0b))" : "var(--fmo-accent, var(--fancy-p-accent-500,#8b5cf6))",
               // Selection is a white ring drawn with box-shadow, NOT outline: an
               // inline outline (it used to be `none` when unselected) beats any
               // stylesheet rule, so keyboard focus could never be shown.
@@ -261,13 +261,13 @@ export function TimelineDock({
           <span style={{ opacity: 0.7, fontSize: 11 }}>keyframe @ {(selected.at * 100).toFixed(0)}%</span>
           <button
             type="button"
-            style={{ ...btn, background: selected.mode === "snap" ? "var(--fmo-scene, #f59e0b)" : "var(--fmo-control, #334155)" }}
+            style={{ ...btn, background: selected.mode === "snap" ? "var(--fmo-scene, var(--fancy-p-warning-500,#f59e0b))" : "var(--fmo-control, #334155)" }}
             onClick={() => patchKf(selected.id, { mode: selected.mode === "snap" ? "scroll" : "snap" })}
           >
             {selected.mode === "snap" ? "snap" : "scroll"}
           </button>
           <span style={{ flex: 1 }} />
-          <button type="button" style={{ ...btn, color: "#fca5a5" }} onClick={() => removeKf(selected.id)}>Delete</button>
+          <button type="button" style={{ ...btn, color: "var(--fancy-p-danger-300,#fca5a5)" }} onClick={() => removeKf(selected.id)}>Delete</button>
         </div>
       ) : null}
     </div>
@@ -286,12 +286,12 @@ const DOCK_FOCUS_CSS = `
 [data-fmo-keyframe]:focus-visible {
   outline-style: solid;
   outline-width: 2px;
-  outline-color: var(--fancy-focus, var(--color-blue-500, #3b82f6));
+  outline-color: var(--fancy-focus, var(--color-blue-500, var(--fancy-p-info-500,#3b82f6)));
   outline-offset: 3px;
 }
 .dark [data-fmo-keyframe]:focus-visible,
 [data-theme="dark"] [data-fmo-keyframe]:focus-visible {
-  outline-color: var(--fancy-focus-dark, var(--color-blue-400, #60a5fa));
+  outline-color: var(--fancy-focus-dark, var(--color-blue-400, var(--fancy-p-info-400,#60a5fa)));
 }
 `;
 
@@ -317,9 +317,9 @@ function clamp01(n: number): number {
  * default rather than a hard-coding.
  */
 const dock: CSSProperties = {
-  background: "var(--fmo-surface, #0b1220)",
-  color: "var(--fmo-fg, #e2e8f0)",
-  borderTop: "1px solid var(--fmo-border, #1e293b)",
+  background: "var(--fmo-surface, var(--fancy-surface-dark,#0b1220))",
+  color: "var(--fmo-fg, var(--fancy-text-dark,#e2e8f0))",
+  borderTop: "1px solid var(--fmo-border, var(--fancy-border-dark,#1e293b))",
   padding: "10px 14px 14px",
   fontFamily: "system-ui, sans-serif",
   boxShadow: "0 -8px 24px -12px rgba(0,0,0,0.5)",
@@ -328,7 +328,7 @@ const header: CSSProperties = { display: "flex", alignItems: "center", gap: 10, 
 const btn: CSSProperties = {
   font: "inherit",
   fontSize: 11,
-  color: "var(--fmo-fg, #e2e8f0)",
+  color: "var(--fmo-fg, var(--fancy-text-dark,#e2e8f0))",
   background: "var(--fmo-control, #334155)",
   border: "1px solid var(--fmo-control-border, #475569)",
   borderRadius: 6,
@@ -339,7 +339,7 @@ const track: CSSProperties = {
   position: "relative",
   height: 56,
   background: "var(--fmo-track, #0f172a)",
-  border: "1px solid var(--fmo-border, #1e293b)",
+  border: "1px solid var(--fmo-border, var(--fancy-border-dark,#1e293b))",
   borderRadius: 8,
   overflow: "hidden",
   cursor: "ew-resize",
@@ -348,7 +348,7 @@ const frameCell: CSSProperties = {
   position: "absolute",
   top: 0,
   bottom: 0,
-  borderRight: "1px solid var(--fmo-border, #1e293b)",
+  borderRight: "1px solid var(--fmo-border, var(--fancy-border-dark,#1e293b))",
   boxSizing: "border-box",
 };
 // A muted TOKEN rather than the foreground at opacity 0.4, which measured
