@@ -122,7 +122,8 @@ describe("TimelineDock accessibility", () => {
     expect(label).not.toBeNull();
     expect(label.style.opacity === "" || Number(label.style.opacity) === 1).toBe(true);
 
-    const fallback = (css: string) => /var\(--[\w-]+, (#[0-9a-f]{6})\)/i.exec(css)?.[1];
+    // The colour that paints with no variable set: the innermost fallback.
+    const fallback = (css: string) => /, ?(#[0-9a-f]{6})[)]+$/i.exec(css)?.[1];
     const fg = fallback(label.style.color);
     const bg = fallback(host.querySelector<HTMLElement>("[data-fmo-track-area]")!.style.background);
     expect(fg).toBeDefined();

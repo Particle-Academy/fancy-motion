@@ -136,7 +136,7 @@ export function TimelineDock({
       <div style={header}>
         <button
           type="button"
-          style={{ ...btn, background: playing ? "var(--fmo-accent, var(--fancy-p-accent-500,#8b5cf6))" : "var(--fmo-control, #334155)", minWidth: 64 }}
+          style={{ ...btn, background: playing ? "var(--fmo-accent, var(--fancy-p-accent-500,#8b5cf6))" : "var(--fmo-control, var(--fancy-surface-muted-dark,#334155))", minWidth: 64 }}
           onClick={togglePlay}
           disabled={!onScrub}
           title={playing ? "Pause preview" : "Play preview"}
@@ -261,7 +261,7 @@ export function TimelineDock({
           <span style={{ opacity: 0.7, fontSize: 11 }}>keyframe @ {(selected.at * 100).toFixed(0)}%</span>
           <button
             type="button"
-            style={{ ...btn, background: selected.mode === "snap" ? "var(--fmo-scene, var(--fancy-p-warning-500,#f59e0b))" : "var(--fmo-control, #334155)" }}
+            style={{ ...btn, background: selected.mode === "snap" ? "var(--fmo-scene, var(--fancy-p-warning-500,#f59e0b))" : "var(--fmo-control, var(--fancy-surface-muted-dark,#334155))" }}
             onClick={() => patchKf(selected.id, { mode: selected.mode === "snap" ? "scroll" : "snap" })}
           >
             {selected.mode === "snap" ? "snap" : "scroll"}
@@ -329,8 +329,8 @@ const btn: CSSProperties = {
   font: "inherit",
   fontSize: 11,
   color: "var(--fmo-fg, var(--fancy-text-dark,#e2e8f0))",
-  background: "var(--fmo-control, #334155)",
-  border: "1px solid var(--fmo-control-border, #475569)",
+  background: "var(--fmo-control, var(--fancy-surface-muted-dark,#334155))",
+  border: "1px solid var(--fmo-control-border, var(--fancy-border-dark,#475569))",
   borderRadius: 6,
   padding: "4px 8px",
   cursor: "pointer",
@@ -338,7 +338,7 @@ const btn: CSSProperties = {
 const track: CSSProperties = {
   position: "relative",
   height: 56,
-  background: "var(--fmo-track, #0f172a)",
+  background: "var(--fmo-track, var(--fancy-surface-muted-dark,#0f172a))",
   border: "1px solid var(--fmo-border, var(--fancy-border-dark,#1e293b))",
   borderRadius: 8,
   overflow: "hidden",
@@ -353,7 +353,7 @@ const frameCell: CSSProperties = {
 };
 // A muted TOKEN rather than the foreground at opacity 0.4, which measured
 // 3.32:1 on the track at 10px. slate-400 on the default track is 6.9:1.
-const frameLabel: CSSProperties = { position: "absolute", top: 4, left: 6, fontSize: 10, color: "var(--fmo-muted, #94a3b8)" };
+const frameLabel: CSSProperties = { position: "absolute", top: 4, left: 6, fontSize: 10, color: "var(--fmo-muted, var(--fancy-text-muted-dark,#94a3b8))" };
 // Fills the track under the controls; it holds focus and the slider semantics.
 const sliderLayer: CSSProperties = { position: "absolute", inset: 0, borderRadius: 8 };
 const sceneBand: CSSProperties = {

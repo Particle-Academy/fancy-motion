@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **`TimelineDock` reads the kit-wide `--fancy-*` tokens.** Its surface, text, borders, accent, snap markers and Delete label now read react-fancy's tokens and fall back to the exact colour they painted before. A `--fmo-*` variable you set still wins. The control buttons, track and muted labels follow only their `--fmo-*` variables. **What you have to do:** normally nothing. With no token set, every colour is the one it was. If your app already sets `--fancy-*` tokens for react-fancy, this package now follows them too, so look at it once after upgrading.
+- **`TimelineDock` reads the kit-wide `--fancy-*` tokens.** Its surface, text, borders, control buttons, track, muted labels, accent, snap markers and Delete label read their `--fmo-*` variable first, then react-fancy's token, then the exact colour they painted before, so a `--fmo-*` variable you set still wins. The dock is dark in both modes, so it reads the `-dark` tokens. The playhead, the selection ring and the amber scene band stay fixed. **What you have to do:** normally nothing. With no token set, every colour is the one it was. If your app already sets `--fancy-*` tokens for react-fancy, this package now follows them too, so look at it once after upgrading.
 - **CI: the lab-certificate gate verifies against the lab's rotated key list.**
   The lab's first signing key is retired: certificates it already issued still
   verify, and nothing new it signs ever can. Consumers do nothing.
