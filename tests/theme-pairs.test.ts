@@ -47,7 +47,7 @@ const ALLOWED: Record<string, string[]> = {
   // The selection ring, the playhead, shadows, and the scene band whose remove button is white on its own amber.
   "react/TimelineDock.tsx": [
     "#fff", "#38bdf8", "rgba(0,0,0,0.5)", "rgba(255,255,255,0.4)",
-    "rgba(245,158,11,0.14)", "rgba(245,158,11,0.5)", "rgba(245,158,11,0.6)", "rgba(245,158,11,0.7)",
+    "rgba(245,158,11,0.14)", "rgba(245,158,11,0.5)", "rgba(245,158,11,0.6)", "rgba(180,83,9,0.7)",
   ],
 };
 

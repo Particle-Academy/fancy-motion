@@ -136,7 +136,7 @@ export function TimelineDock({
       <div style={header}>
         <button
           type="button"
-          style={{ ...btn, background: playing ? "var(--fmo-accent, var(--fancy-p-accent-500,#8b5cf6))" : "var(--fmo-control, var(--fancy-surface-muted-dark,#334155))", minWidth: 64 }}
+          style={{ ...btn, background: playing ? "var(--fmo-accent, var(--fancy-p-accent-600,#7c3aed))" : "var(--fmo-control, var(--fancy-surface-muted-dark,#334155))", minWidth: 64 }}
           onClick={togglePlay}
           disabled={!onScrub}
           title={playing ? "Pause preview" : "Play preview"}
@@ -261,7 +261,7 @@ export function TimelineDock({
           <span style={{ opacity: 0.7, fontSize: 11 }}>keyframe @ {(selected.at * 100).toFixed(0)}%</span>
           <button
             type="button"
-            style={{ ...btn, background: selected.mode === "snap" ? "var(--fmo-scene, var(--fancy-p-warning-500,#f59e0b))" : "var(--fmo-control, var(--fancy-surface-muted-dark,#334155))" }}
+            style={{ ...btn, background: selected.mode === "snap" ? "var(--fmo-scene, var(--fancy-p-warning-800,#92400e))" : "var(--fmo-control, var(--fancy-surface-muted-dark,#334155))" }}
             onClick={() => patchKf(selected.id, { mode: selected.mode === "snap" ? "scroll" : "snap" })}
           >
             {selected.mode === "snap" ? "snap" : "scroll"}
@@ -382,7 +382,7 @@ const sceneRemove: CSSProperties = {
   lineHeight: "12px",
   fontSize: 10,
   color: "#fff",
-  background: "rgba(245,158,11,0.7)",
+  background: "rgba(180,83,9,0.7)",
   border: "none",
   borderRadius: 4,
   cursor: "pointer",
